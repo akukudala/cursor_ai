@@ -1,0 +1,25 @@
+version: "1.0"
+
+mentor-ai-env:
+  services: []
+
+  persona:
+    modality:
+      type: http
+      url: http://localhost:8008/chat
+      method: POST
+      headers:
+        Content-Type: application/json
+      request:
+        message_field: message
+        session_field: session_id
+      response:
+        type: json
+        message_field: response
+        session_field: session_id
+
+  agent:
+    name: AI Onboarding Mentor
+    code_path: /agent
+    entry_point: uvicorn app.veris_api:app --host 0.0.0.0 --port 8008
+    port: 8008

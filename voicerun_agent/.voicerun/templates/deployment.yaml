@@ -1,0 +1,18 @@
+# Deployment
+# Defines runtime settings for an agent
+
+apiVersion: voicerun/v1
+kind: Deployment
+
+metadata:
+  name: {{ .Agent.Name }}-deployment
+  description: Deployment for {{ .Agent.Name }} agent
+
+spec:
+  # Environment variables passed to the handler
+  env:
+    ENVIRONMENT: {{ .Values.environment }}
+
+  # Speech-to-text configuration
+  stt:
+    model: {{ .Values.sttModel }}

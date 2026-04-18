@@ -1,0 +1,2 @@
+primfunctions
+aiohttp>=3.9

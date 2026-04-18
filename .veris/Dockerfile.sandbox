@@ -1,0 +1,15 @@
+ARG GVISOR_BASE=us-central1-docker.pkg.dev/veris-ai-prod/veris-sandbox/veris-gvisor:latest
+FROM ${GVISOR_BASE}
+
+COPY app /agent/app
+COPY data /agent/data
+COPY requirements.txt /agent/
+
+WORKDIR /agent
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+ENV MOCK_MODE=false
+ENV PYTHONPATH=/agent
+
+WORKDIR /agent
